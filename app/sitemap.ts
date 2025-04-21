@@ -1,0 +1,36 @@
+import type { MetadataRoute } from "next"
+import { siteConfig } from "@/config/siteConfig"
+import { Template } from "@/types/interfaces";
+import { createTemplateSlug, fetchedTemplates, } from "@/lib/utils";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const baseUrl = siteConfig.siteUrl;
+
+  // Static routes
+  const routes = [
+    { url: baseUrl, lastModified: new Date(), priority: 1.0 },
+    { url: `${baseUrl}/contact`, lastModified: new Date(), priority: 0.7 },
+    { url: `${baseUrl}/faqs`, lastModified: new Date(), priority: 0.6 },
+    { url: `${baseUrl}/pricing`, lastModified: new Date(), priority: 0.8 },
+    { url: `${baseUrl}/sign-in`, lastModified: new Date(), priority: 0.8 },
+    { url: `${baseUrl}/sign-up`, lastModified: new Date(), priority: 0.8 },
+    { url: `${baseUrl}/templates`, lastModified: new Date(), priority: 0.9 },
+  ];
+
+  // Fetch templates dynamically
+  try {
+    const templates: Template[] = await fetchedTemplates();
+    templates.forEach((template: Template) => {
+      const templateUrl =  `templates/${createTemplateSlug(template.title)}`;
+      routes.push({
+        url: `${baseUrl}/${templateUrl}`,
+        lastModified: new Date(template.updatedAt as string),
+        priority: 0.9,
+      });
+    });
+  } catch (error) {
+    console.error("Error generating sitemap:", error);
+  }
+
+  return routes;
+}
