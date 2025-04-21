@@ -2,11 +2,12 @@
 
 import { useEffect } from "react";
 import { useTemplateStore } from "@/store/templateStore";
-import { useUser } from "@clerk/nextjs";
+import { useUser, useAuth } from "@clerk/nextjs"; // Import useAuth for token retrieval
 import { RazorpayCheckoutProps, RazorpayResponse } from "@/types/interfaces";
 
 export default function RazorpayCheckout({ template, onSuccess, onError }: RazorpayCheckoutProps) {
     const { user } = useUser();
+    const { getToken } = useAuth(); // Get the token from Clerk
     const { addPurchase, fetchPurchases, templates } = useTemplateStore();
 
     useEffect(() => {
@@ -41,9 +42,9 @@ export default function RazorpayCheckout({ template, onSuccess, onError }: Razor
                     key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID!,
                     amount: template.price * 100,
                     currency: "USD",
-                    name: "Template Store",
+                    name: "Next Launch",
                     description: `Purchase ${template.title}`,
-                    image: "/testimonial-img.avif",
+                    image: "/logos/logo.png",
                     order_id: orderData.id, // Add the order ID here
                     handler: async (response: RazorpayResponse) => {
                         try {
@@ -58,7 +59,7 @@ export default function RazorpayCheckout({ template, onSuccess, onError }: Razor
                                     razorpay_order_id: response.razorpay_order_id,
                                     razorpay_signature: response.razorpay_signature,
                                     templateId: template.id,
-                                    amount: template.price
+                                    amount: template.price,
                                 }),
                             });
 
@@ -70,11 +71,16 @@ export default function RazorpayCheckout({ template, onSuccess, onError }: Razor
                                 throw new Error("This template is no longer available");
                             }
 
+                            // Retrieve token
+                            const token = await getToken();
+                            if (!token) throw new Error("Failed to retrieve token");
+
                             // Store purchase in database
                             const storeRes = await fetch("/api/purchases/store", {
                                 method: "POST",
                                 headers: {
                                     "Content-Type": "application/json",
+                                    Authorization: `Bearer ${token}`, // Pass the token
                                 },
                                 body: JSON.stringify({
                                     userId: user?.id,
@@ -132,7 +138,7 @@ export default function RazorpayCheckout({ template, onSuccess, onError }: Razor
         };
 
         initializePayment();
-    }, [template, user, addPurchase, fetchPurchases, templates, onSuccess, onError]);
+    }, [template, user, addPurchase, fetchPurchases, templates, onSuccess, onError, getToken]);
 
     return null;
 }

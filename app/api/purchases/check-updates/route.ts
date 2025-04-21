@@ -1,11 +1,22 @@
 import { NextResponse } from "next/server";
 import { db } from "@/db/firebase";
 import { collection, query, where, getDocs, orderBy } from "firebase/firestore";
-import { auth } from "@clerk/nextjs/server";
+import { verifyClerkToken } from "@/lib/auth";
 
 export async function GET(req: Request) {
+    const authHeader = req.headers.get("authorization");
+    const token = authHeader?.split("Bearer ")[1];
+
+    if (!token) {
+        return NextResponse.json(
+            { error: "Unauthorized" },
+            { status: 401 }
+        );
+    }
+
     try {
-        const { userId } = await auth();
+        const { sub: userId } = await verifyClerkToken(token);
+
         if (!userId) {
             return NextResponse.json(
                 { error: "Unauthorized" },
@@ -18,7 +29,7 @@ export async function GET(req: Request) {
 
         // Create the query with proper index usage
         const purchasesRef = collection(db, "purchases");
-        
+
         // First, create a basic query without the date filter
         const baseQuery = query(
             purchasesRef,

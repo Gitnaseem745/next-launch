@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next"
 import { siteConfig } from "@/config/siteConfig"
-import { Template } from "@/types/interfaces";
+import { Template, TemplateMeta } from "@/types/interfaces";
 import { createTemplateSlug, fetchedTemplates, } from "@/lib/utils";
+import { templatesMeta } from "@/db/templates";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.siteUrl;
@@ -19,9 +20,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Fetch templates dynamically
   try {
-    const templates: Template[] = await fetchedTemplates();
-    templates.forEach((template: Template) => {
-      const templateUrl =  `templates/${createTemplateSlug(template.title)}`;
+    templatesMeta.forEach((template: TemplateMeta) => {
+      const templateUrl = `templates/${createTemplateSlug(template.title)}`;
       routes.push({
         url: `${baseUrl}/${templateUrl}`,
         lastModified: new Date(template.updatedAt as string),

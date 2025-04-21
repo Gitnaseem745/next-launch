@@ -1,36 +1,48 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/db/firebase";
-import { doc, getDoc } from "firebase/firestore";
+import { adminDB } from "@/lib/firebase-admin"; // Use Admin SDK
+import { verifyClerkToken } from "@/lib/auth";
 
 export async function GET(req: NextRequest) {
+  const authHeader = req.headers.get("authorization");
+  const token = authHeader?.split("Bearer ")[1];
+
+  if (!token) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   try {
+    const { sub: userId } = await verifyClerkToken(token);
+
+    if (!userId) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     const { searchParams } = new URL(req.url);
-    const userId = searchParams.get("userId");
     const templateId = searchParams.get("templateId");
 
-    if (!userId || !templateId) {
+    if (!templateId) {
       console.error("❌ Missing parameters:", { userId, templateId });
       return NextResponse.json({ error: "Missing parameters" }, { status: 400 });
     }
 
     console.log("🔍 Checking purchase for:", { userId, templateId });
 
-    // Fetch purchase data
-    const purchaseRef = doc(db, "users", userId, "purchases", templateId);
-    const purchaseSnap = await getDoc(purchaseRef);
+    // Fetch purchase data using Admin SDK
+    const purchaseRef = adminDB.collection("users").doc(userId).collection("purchases").doc(templateId);
+    const purchaseSnap = await purchaseRef.get();
 
-    if (!purchaseSnap.exists()) {
+    if (!purchaseSnap.exists) {
       console.error("❌ Purchase not found:", { userId, templateId });
       return NextResponse.json({ error: "Purchase not found" }, { status: 404 });
     }
 
     console.log("✅ Purchase found:", purchaseSnap.data());
 
-    // Fetch template data
-    const templateRef = doc(db, "templates", templateId);
-    const templateSnap = await getDoc(templateRef);
+    // Fetch template data using Admin SDK
+    const templateRef = adminDB.collection("templates").doc(templateId);
+    const templateSnap = await templateRef.get();
 
-    if (!templateSnap.exists()) {
+    if (!templateSnap.exists) {
       console.error("❌ Template not found:", { templateId });
       return NextResponse.json({ error: "Template not found" }, { status: 404 });
     }
@@ -39,6 +51,12 @@ export async function GET(req: NextRequest) {
 
     const templateData = templateSnap.data();
     const downloadURL = templateData.downloadURL || "";
+
+    // Update the purchase document with the download URL
+    await purchaseRef.update({
+      "template.downloadURL": downloadURL,
+      updatedAt: new Date().toISOString(),
+    });
 
     console.log("🎯 Returning download URL:", downloadURL);
     return NextResponse.json({ downloadURL });

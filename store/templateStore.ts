@@ -92,95 +92,88 @@ export const useTemplateStore = create<TemplateStore>()(
                 }
             },
 
-            fetchPurchases: async (userId: string) => {
-                if (!userId) return;
-
+            fetchPurchases: async (userId: string, token: string) => {
+                if (!userId || !token) return;
+              
                 const now = Date.now();
                 const lastFetch = get().lastPurchaseFetch[userId] || 0;
                 const storedPurchases = JSON.parse(localStorage.getItem(`purchases_${userId}`) || "[]");
                 const TWENTY_FOUR_HOURS = 24 * 60 * 60 * 1000;
-
-                // Use stored purchases if they exist and were fetched within 24 hours
+              
                 if (storedPurchases.length > 0 && (now - lastFetch < TWENTY_FOUR_HOURS)) {
-                    console.log("Using cached purchases");
-                    set({ purchases: storedPurchases });
-                    return;
+                  console.log("Using cached purchases");
+                  set({ purchases: storedPurchases });
+                  return;
                 }
-
+              
                 try {
-                    // Check if purchases have been updated
-                    const checkRes = await fetch(`/api/purchases/check-updates?userId=${userId}`, {
-                        headers: {
-                            'If-Modified-Since': new Date(lastFetch).toUTCString()
-                        }
-                    });
-
-                    // If 304 Not Modified, use cached data
-                    if (checkRes.status === 304 && storedPurchases.length > 0) {
-                        console.log("Purchases not modified, using cache");
-                        set({ purchases: storedPurchases });
-                        return;
-                    }
-
-                    // Fetch new data if modified or no cache
-                    console.log("Fetching fresh purchases");
-                    const res = await fetch(`/api/purchases/get?userId=${userId}`);
-                    if (!res.ok) throw new Error("Failed to fetch purchases");
-                    
-                    const data = await res.json();
-                    const validPurchases = (data.purchases || [])
-                        .filter((p: Purchase) => p && p.template) as Purchase[];
-                    
-                    set((state) => ({ 
-                        purchases: validPurchases,
-                        lastPurchaseFetch: {
-                            ...state.lastPurchaseFetch,
-                            [userId]: now
-                        }
-                    }));
-                    localStorage.setItem(`purchases_${userId}`, JSON.stringify(validPurchases));
+                  const res = await fetch(`/api/purchases/get`, {
+                    headers: {
+                      Authorization: `Bearer ${token}`,
+                    },
+                  });
+              
+                  if (!res.ok) throw new Error("Failed to fetch purchases");
+              
+                  const data = await res.json();
+                  const validPurchases = (data.purchases || []).filter((p: Purchase) => p && p.template);
+              
+                  set((state) => ({
+                    purchases: validPurchases,
+                    lastPurchaseFetch: {
+                      ...state.lastPurchaseFetch,
+                      [userId]: now,
+                    },
+                  }));
+                  localStorage.setItem(`purchases_${userId}`, JSON.stringify(validPurchases));
                 } catch (error) {
-                    console.error("Failed to fetch purchases:", error);
-                    // Use cached data as fallback if available
-                    if (storedPurchases.length > 0) {
-                        set({ purchases: storedPurchases });
-                    }
+                  console.error("Failed to fetch purchases:", error);
+                  if (storedPurchases.length > 0) {
+                    set({ purchases: storedPurchases });
+                  }
                 }
-            },
+              },
 
-            fetchDownloadURL: async (userId: string, templateId: string) => {
+              fetchDownloadURL: async (userId: string, templateId: string, token: string) => {
+                if (!userId || !templateId || !token) return null;
+            
                 try {
-                    const res = await fetch(`/api/purchases/download-url?userId=${userId}&templateId=${templateId}`);
+                    const res = await fetch(`/api/purchases/download-url?templateId=${templateId}`, {
+                        headers: {
+                            Authorization: `Bearer ${token}`,
+                        },
+                    });
+            
                     if (!res.ok) throw new Error("Failed to fetch download URL");
-                    
+            
                     const data = await res.json();
-                    
+            
                     if (data.downloadURL) {
                         // Update both the templates and purchases with the download URL
                         set((state) => ({
-                            purchases: state.purchases.map(purchase => 
+                            purchases: state.purchases.map((purchase) =>
                                 purchase.template.id === templateId
                                     ? {
-                                        ...purchase,
-                                        template: { ...purchase.template, downloadURL: data.downloadURL }
-                                    }
+                                          ...purchase,
+                                          template: { ...purchase.template, downloadURL: data.downloadURL },
+                                      }
                                     : purchase
                             ),
-                            templates: state.templates.map(template =>
+                            templates: state.templates.map((template) =>
                                 template.id === templateId
                                     ? { ...template, downloadURL: data.downloadURL }
                                     : template
-                            )
+                            ),
                         }));
             
                         // Update local storage
                         const storedPurchases: Purchase[] = JSON.parse(localStorage.getItem(`purchases_${userId}`) || "[]");
-                        const updatedPurchases = storedPurchases.map(purchase => 
+                        const updatedPurchases = storedPurchases.map((purchase) =>
                             purchase.template.id === templateId
                                 ? {
-                                    ...purchase,
-                                    template: { ...purchase.template, downloadURL: data.downloadURL }
-                                }
+                                      ...purchase,
+                                      template: { ...purchase.template, downloadURL: data.downloadURL },
+                                  }
                                 : purchase
                         );
                         localStorage.setItem(`purchases_${userId}`, JSON.stringify(updatedPurchases));

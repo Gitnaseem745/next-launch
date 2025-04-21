@@ -1,22 +1,26 @@
 import { NextResponse } from "next/server";
-import { collection, query, getDocs } from "firebase/firestore";
-import { db } from "@/db/firebase";
+import { adminDB } from "@/lib/firebase-admin";
+import { verifyClerkToken } from "@/lib/auth";
 import { Purchase } from "@/types/interfaces";
 
 export async function GET(req: Request) {
+  const authHeader = req.headers.get("authorization");
+  const token = authHeader?.split("Bearer ")[1];
+
+  if (!token) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   try {
-    const { searchParams } = new URL(req.url);
-    const userId = searchParams.get("userId");
+    const { sub: userId } = await verifyClerkToken(token);
 
-    if (!userId) {
-      return NextResponse.json({ error: "User ID is required" }, { status: 400 });
-    }
+    const purchasesSnapshot = await adminDB
+      .collection("users")
+      .doc(userId)
+      .collection("purchases")
+      .get();
 
-    const purchasesRef = collection(db, "users", userId, "purchases");
-    const q = query(purchasesRef);
-    const querySnapshot = await getDocs(q);
-
-    const purchases: Purchase[] = querySnapshot.docs.map((doc) => ({
+    const purchases: Purchase[] = purchasesSnapshot.docs.map((doc) => ({
       id: doc.id,
       ...doc.data(),
     })) as Purchase[];

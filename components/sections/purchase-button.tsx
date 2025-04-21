@@ -1,13 +1,20 @@
 import { Template } from "@/types/interfaces";
-import { useUser } from "@clerk/nextjs";
+import { useUser, useAuth } from "@clerk/nextjs";
 import { Dispatch, SetStateAction, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useTemplateStore } from "@/store/templateStore";
 import { isPurchased } from "@/lib/utils";
 
-export default function PurchaseButton({ template, setShowCheckout }: { template: Template, setShowCheckout: Dispatch<SetStateAction<boolean>> }) {
+export default function PurchaseButton({
+    template,
+    setShowCheckout,
+}: {
+    template: Template;
+    setShowCheckout: Dispatch<SetStateAction<boolean>>;
+}) {
     const { purchases, fetchDownloadURL } = useTemplateStore();
     const { user } = useUser();
+    const { getToken } = useAuth(); // Get the token from Clerk
     const [isLoading, setIsLoading] = useState(false);
 
     const handlePurchase = () => {
@@ -15,14 +22,17 @@ export default function PurchaseButton({ template, setShowCheckout }: { template
             return;
         }
         setShowCheckout(true);
-    }
+    };
 
     const handleDownloadUrl = async () => {
         if (!user?.id) return;
-        
+
         setIsLoading(true);
         try {
-            const downloadURL = await fetchDownloadURL(user.id, template.id);
+            const token = await getToken(); // Retrieve the token
+            if (!token) throw new Error("Failed to retrieve token");
+
+            const downloadURL = await fetchDownloadURL(user.id, template.id, token); // Pass the token
             if (downloadURL) {
                 window.location.href = downloadURL;
             }
@@ -31,84 +41,36 @@ export default function PurchaseButton({ template, setShowCheckout }: { template
         } finally {
             setIsLoading(false);
         }
-    }
+    };
 
     const isPurchasedTemplate = isPurchased(purchases, template.id);
-    const purchasedTemplate = purchases.find(p => p.template.id === template.id)?.template;
+    const purchasedTemplate = purchases.find((p) => p.template.id === template.id)?.template;
     const hasDownloadURL = purchasedTemplate?.downloadURL;
 
-    return (
-        !isPurchasedTemplate ? (
-            <Button
-                variant="secondary"
-                className="w-fit max-sm:w-full truncate overflow-hidden whitespace-nowrap"
-                onClick={handlePurchase}
-            >
-                Get Access for ${template.price}
-            </Button>
-        ) : !hasDownloadURL ? (
-            <Button
-                variant="secondary"
-                className="w-fit max-sm:w-full truncate overflow-hidden whitespace-nowrap"
-                onClick={handleDownloadUrl}
-                disabled={isLoading}
-            >
-                {isLoading ? "Fetching..." : "Fetch Download URL"}
-            </Button>
-        ) : (
-            <Button
-                variant="secondary"
-                className="w-fit max-sm:w-full truncate overflow-hidden whitespace-nowrap"
-                onClick={() => window.location.href = purchasedTemplate.downloadURL}
-            >
-                Download Template
-            </Button>
-        )
-    )
+    return !isPurchasedTemplate ? (
+        <Button
+            variant="secondary"
+            className="w-fit max-sm:w-full truncate overflow-hidden whitespace-nowrap"
+            onClick={handlePurchase}
+        >
+            Get Access for ${template.price}
+        </Button>
+    ) : !hasDownloadURL ? (
+        <Button
+            variant="secondary"
+            className="w-fit max-sm:w-full truncate overflow-hidden whitespace-nowrap"
+            onClick={handleDownloadUrl}
+            disabled={isLoading}
+        >
+            {isLoading ? "Fetching..." : "Fetch Download URL"}
+        </Button>
+    ) : (
+        <Button
+            variant="secondary"
+            className="w-fit max-sm:w-full truncate overflow-hidden whitespace-nowrap"
+            onClick={() => (window.location.href = purchasedTemplate.downloadURL)}
+        >
+            Download Template
+        </Button>
+    );
 }
-
-
-// import { Template } from "@/types/interfaces";
-// import { useUser } from "@clerk/nextjs";
-// import { Dispatch, SetStateAction, useState } from "react";
-// import { Button } from "./button";
-// import { useTemplateStore } from "@/store/templateStore";
-// import { isPurchased } from "@/lib/utils";
-// import SignInWarning from "./sign-in-warning";
-
-// export default function PurchaseButton({ template, setShowCheckout }: { template: Template, setShowCheckout: Dispatch<SetStateAction<boolean>> }) {
-//     const { purchases } = useTemplateStore();
-//     const { user } = useUser();
-//     const [signIn, setSignIn] = useState(false);
-
-//     const handlePurchase = () => {
-//         if (!user?.id) {
-//             setSignIn(true);
-//             return;
-//         }
-//         setShowCheckout(true);
-//     }
-
-//     return (
-//         <div className="relative">
-//             {!isPurchased(purchases, template.id) ? (
-//                 <Button
-//                     variant="secondary"
-//                     className="w-fit max-sm:w-full truncate overflow-hidden whitespace-nowrap"
-//                     onClick={handlePurchase}
-//                 >
-//                     Get Access for ${template.price}
-//                 </Button>
-//             ) : (
-//                 <Button
-//                     variant="secondary"
-//                     className="w-fit max-sm:w-full truncate overflow-hidden whitespace-nowrap"
-//                     onClick={() => window.location.href = template.downloadURL}
-//                 >
-//                     Download Template
-//                 </Button>
-//             )}
-//             <SignInWarning isSignIn={signIn} setIsSignIn={setSignIn} />
-//         </div>
-//     )
-// }

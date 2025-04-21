@@ -18,6 +18,7 @@ export interface Review {
     description: string; // description of the template
     category: string; // category of the template
     thumbnailImage: string; // URL of the thumbnail image
+    updatedAt?: string; // date and time when the template was last updated
   }
   
   export interface Template {
@@ -86,8 +87,8 @@ export interface TemplateStore {
     addPurchase: (purchase: Purchase) => void;
 
     fetchTemplates: () => Promise<void>;
-    fetchPurchases: (userId: string) => Promise<void>;
-    fetchDownloadURL: (userId: string, templateId: string) => Promise<string>;
+    fetchPurchases: (userId: string, token: string) => Promise<void>;
+    fetchDownloadURL: (userId: string, templateId: string, token: string) => Promise<string>;
     
     clearPurchases: () => void;
     setActiveFilters: (filters: { category: string; price: string }) => void;

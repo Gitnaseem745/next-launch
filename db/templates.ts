@@ -18,18 +18,21 @@ export const templatesMeta: TemplateMeta[] = [
         description: "A sleek, responsive multi-theme landing page for productivity apps, built with Next.js, TypeScript, and Tailwind CSS—perfect for showcasing features, rewards, and community engagement.",
         category: "landing page",
         thumbnailImage: "https://firebasestorage.googleapis.com/v0/b/next-launch-fd63d.firebasestorage.app/o/images%2Ffocus_sync.png?alt=media&token=4f99247b-f1da-4e22-94a2-237a869ad786",
+        updatedAt: new Date().toISOString(),
     },
     {
         title: "Digital Agency Landing Page",
         description: "A modern, responsive digital agency landing page with smooth animations, fast loading, SEO optimization, and multi-theme support—perfect for agencies and startups to showcase their services effectively.",
         category: "landing page",
         thumbnailImage: "https://firebasestorage.googleapis.com/v0/b/next-launch-fd63d.firebasestorage.app/o/images%2Fsolarix.png?alt=media&token=5b791f42-2fbd-4f76-8530-ca87d8be9c91",
+        updatedAt: new Date().toISOString(),
     },
     {
         title: "Digital Business Landing Page",
         description: "A high-performance, visually stunning, and mobile-first landing page template designed for digital businesses and mobile-focused startups. It leverages Next.js, Tailwind CSS, Framer Motion, and Lenis for smooth animations and enhanced UX.",
         category: "landing page",
         thumbnailImage: "https://firebasestorage.googleapis.com/v0/b/next-launch-fd63d.firebasestorage.app/o/images%2FmobifyX.png?alt=media&token=92ef905c-6e35-4ef4-864b-27f776b24bda",
+        updatedAt: new Date().toISOString(),
     }
 ]
 
