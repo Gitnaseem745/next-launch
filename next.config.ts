@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  outputFileTracingExcludes: {
+    "/api/**": [
+        "lib/firebase-admin.ts", 
+        "lib/auth.ts"
+    ]},
 };
 
 export default nextConfig;
