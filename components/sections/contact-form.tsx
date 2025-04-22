@@ -133,7 +133,7 @@ export function ContactForm({ className = "" }: ContactFormProps) {
           <input
             id="phone"
             type="tel"
-            placeholder="+1 (555) 000-0000"
+            placeholder="+91 123 456 7890"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             className="flex-1 px-3 py-2 border border-border-color rounded-r-md focus:outline-none focus:ring-2 focus:ring-border-color"
@@ -146,7 +146,7 @@ export function ContactForm({ className = "" }: ContactFormProps) {
         </label>
         <textarea
           id="message"
-          placeholder="Leave us a message..."
+          placeholder="Leave me a message..."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           className="w-full px-3 py-2 border border-border-color rounded-md focus:outline-none focus:ring-2 focus:ring-badge-color min-h-[120px]"

@@ -5,7 +5,7 @@ import { Template } from "@/types/interfaces";
 
 export default function Checkout({ template }: { template: Template}) {
     const [showCheckout, setShowCheckout] = useState(false);
-
+    
     return (
         showCheckout && (
             <RazorpayCheckout

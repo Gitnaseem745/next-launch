@@ -1,5 +1,5 @@
 import { siteConfigType } from "@/types/interfaces";
-import { BarChart3, CreditCard, Github, HelpCircle, Home, Info, Layout, Linkedin, Mail, MessageSquare, PlayCircle, SmilePlus, Twitter, Users } from "lucide-react";
+import { BarChart3, CreditCard, Github, HelpCircle, Home, Info, Layout, Linkedin, Mail, MessageSquare, Phone, PlayCircle, SmilePlus, Twitter, Users } from "lucide-react";
 
 
 export const siteConfig: siteConfigType = {
@@ -23,10 +23,11 @@ export const siteConfig: siteConfigType = {
         pages: [
             { name: "Home", link: "/", icon: Home },
             { name: "Templates", link: "/templates", icon: Layout },
-            { name: "Components", link: "https://solarisui.com", icon: Info },
+            // { name: "Components", link: "https://solarisui.com", icon: Info },
             { name: "Pricing", link: "/pricing", icon: CreditCard },
             { name: "FAQs", link: "/faqs", icon: HelpCircle },
             { name: "Contact", link: "/contact", icon: MessageSquare },
+            { name: "Refunds", link: "/cancellations-and-refunds", icon: Info },
         ],
         social: [
             { name: "Twitter", link: "https://x.com/@dev_Naseem", icon: Twitter },
@@ -269,7 +270,7 @@ export const siteConfig: siteConfigType = {
                     {
                         title: 'Monthly Subscription',
                         description: 'Traditional subscription model with limitations',
-                        price: '49',
+                        price: '3999',
                         duration: '/month',
                         type: 'disabled',
                         buttonText: 'MONTHLY PLAN',
@@ -284,8 +285,8 @@ export const siteConfig: siteConfigType = {
                     {
                         title: 'Lifetime Access',
                         description: 'One-time payment for lifetime access',
-                        price: '79',
-                        duration: 'one-time/template',
+                        price: 'One-time',
+                        duration: '/template',
                         type: 'active',
                         buttonText: 'GET LIFETIME ACCESS',
                         features: [
@@ -299,7 +300,7 @@ export const siteConfig: siteConfigType = {
                     {
                         title: 'Enterprise Subscription',
                         description: 'Annual commitment with complex pricing',
-                        price: '249',
+                        price: '19999',
                         duration: '/year',
                         type: 'disabled',
                         buttonText: 'YEARLY PLAN',
@@ -642,15 +643,25 @@ export const siteConfig: siteConfigType = {
               options: [
                 { Icon: Mail, text: "support@solarisui.com", href: "mailto:support@solarisui.com" },
                 { Icon: Linkedin, text: "Connect with me on LinkedIn", href: "https://www.linkedin.com/in/naseem-ansari-25474b269/" },
-                { Icon: Twitter, text: "DM me on X", href: "https://x.com/dev_Naseem" },
+                { Icon: Twitter, text: "DM me on @dev_Naseem", href: "https://x.com/dev_Naseem" },
                 { Icon: Mail, text: "mrnaseem745@gmail.com", href: "mailto:mrnaseem745@gmail.com" },
               ]
+            },
+            call: {
+                headline: "Call me",
+                tagline: "I’m available for calls during business hours.",
+                numbers: [
+                    {
+                        Icon: Phone,
+                        number: "+91 886 507 0699",
+                    }
+                ],
             },
             visit: {
               headline: "Remote Office",
               tagline: "I work remotely from India. Let’s connect online!",
               addresses: [
-                { Icon: Home, address: "Remote | India (IST)" }
+                { Icon: Home, address: "Remote | Bilari, Moradabad Uttar Pradesh 244411 India (IST)" }
               ]
             }
           }

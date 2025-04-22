@@ -28,7 +28,7 @@ export default function RazorpayCheckout({ template, onSuccess, onError }: Razor
                     },
                     body: JSON.stringify({
                         amount: template.price * 100, // Amount in paise
-                        currency: "USD",
+                        currency: "INR",
                     }),
                 });
 
@@ -41,7 +41,7 @@ export default function RazorpayCheckout({ template, onSuccess, onError }: Razor
                 const options = {
                     key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID!,
                     amount: template.price * 100,
-                    currency: "USD",
+                    currency: "INR",
                     name: "Next Launch",
                     description: `Purchase ${template.title}`,
                     image: "/logos/logo.png",
@@ -104,7 +104,7 @@ export default function RazorpayCheckout({ template, onSuccess, onError }: Razor
                                 orderId: response.razorpay_order_id,
                                 paymentId: response.razorpay_payment_id,
                                 paymentAmount: template.price,
-                                paymentCurrency: "USD",
+                                paymentCurrency: "INR",
                                 status: "completed",
                                 purchaseDate: new Date().toISOString(),
                                 template,
@@ -112,6 +112,29 @@ export default function RazorpayCheckout({ template, onSuccess, onError }: Razor
                                 verifiedAt: new Date().toISOString(),
                                 updatedAt: new Date().toISOString(),
                             });
+
+                            // Call the purchase notification API
+                            const notifyRes = await fetch("/api/purchase-notify", {
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/json",
+                                },
+                                body: JSON.stringify({
+                                    username: user?.fullName,
+                                    email: user?.primaryEmailAddress?.emailAddress,
+                                    templateName: template.title,
+                                    templateId: template.id,
+                                    templatePrice: template.price,
+                                    templateCategory: template.category,
+                                    paymentId: response.razorpay_payment_id,
+                                }),
+                            });
+
+                            if (!notifyRes.ok) {
+                                console.error("Failed to send purchase notification");
+                            } else {
+                                console.log("Purchase notification sent successfully");
+                            }
 
                             console.log("Purchase successful!");
                             onSuccess();

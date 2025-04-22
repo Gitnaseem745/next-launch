@@ -53,7 +53,7 @@ export default function PurchaseButton({
             className="w-fit max-sm:w-full truncate overflow-hidden whitespace-nowrap"
             onClick={handlePurchase}
         >
-            Get Access for ${template.price}
+            Get Access for {template.price}
         </Button>
     ) : !hasDownloadURL ? (
         <Button

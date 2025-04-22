@@ -50,10 +50,10 @@ export default function PricingCard({ title, description, price, duration, butto
 
                 {/* Price */}
                 <div className={cn(
-                    "text-4xl font-bold mb-6",
+                    "text-3xl font-bold mb-6",
                     type === 'active' ? "" : "text-gray-400"
                 )}>
-                    <span className="text-2xl">$</span>{price}
+                    <span className="text-2xl">₹</span>{price}
                     <span className={cn(
                         "text-lg font-normal",
                         type === 'active' ? "text-purple-400 ml-2" : "text-gray-600"

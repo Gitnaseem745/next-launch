@@ -19,7 +19,7 @@ export function ContactInfo({ className = "" }: ContactInfoProps) {
         <h3 className="text-lg font-semibold mb-2">{sections.chat.headline}</h3>
         <p className="text-subtext-color mb-4">{sections.chat.tagline}</p>
         {sections.chat.options.map((option, idx) => (
-          <Link href={option.href} target="_blank" key={idx} className="flex items-center text-link-color hover:text-link-disabled mb-3">
+          <Link href={option.href} target="_blank" key={idx} className="flex items-center text-link-color hover:text-link-disabled mb-3 pointer-events-none">
             <option.Icon className="w-5 h-5 mr-2" />
             <span>{option.text}</span>
           </Link>
@@ -34,7 +34,8 @@ export function ContactInfo({ className = "" }: ContactInfoProps) {
           <Link
             key={idx}
             href={`tel:${item.number}`}
-            className="flex items-center text-text-color hover:text-gray-600 mb-3"
+            
+            className="flex items-center text-text-color hover:text-gray-600 mb-3 pointer-events-none"
           >
             <item.Icon className="w-5 h-5 mr-2" />
             <span>{item.number}</span>
