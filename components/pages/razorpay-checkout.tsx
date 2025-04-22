@@ -8,7 +8,7 @@ import { RazorpayCheckoutProps, RazorpayResponse } from "@/types/interfaces";
 export default function RazorpayCheckout({ template, onSuccess, onError }: RazorpayCheckoutProps) {
     const { user } = useUser();
     const { getToken } = useAuth(); // Get the token from Clerk
-    const { addPurchase, fetchPurchases, templates } = useTemplateStore();
+    const { addPurchase, templates } = useTemplateStore();
 
     useEffect(() => {
         const initializePayment = async () => {
@@ -113,8 +113,11 @@ export default function RazorpayCheckout({ template, onSuccess, onError }: Razor
                                 updatedAt: new Date().toISOString(),
                             });
 
-                            // Call the purchase notification API
-                            const notifyRes = await fetch("/api/purchase-notify", {
+                            console.log("Purchase successful!");
+                            onSuccess();
+
+                            // Call the purchase notification API after the checkout process is complete
+                            await fetch("/api/purchase-notify", {
                                 method: "POST",
                                 headers: {
                                     "Content-Type": "application/json",
@@ -128,16 +131,13 @@ export default function RazorpayCheckout({ template, onSuccess, onError }: Razor
                                     templateCategory: template.category,
                                     paymentId: response.razorpay_payment_id,
                                 }),
+                            }).then((notifyRes) => {
+                                if (!notifyRes.ok) {
+                                    console.error("Failed to send purchase notification");
+                                } else {
+                                    console.log("Purchase notification sent successfully");
+                                }
                             });
-
-                            if (!notifyRes.ok) {
-                                console.error("Failed to send purchase notification");
-                            } else {
-                                console.log("Purchase notification sent successfully");
-                            }
-
-                            console.log("Purchase successful!");
-                            onSuccess();
                         } catch (error) {
                             console.error("Purchase failed:", error);
                             onError();
@@ -161,7 +161,11 @@ export default function RazorpayCheckout({ template, onSuccess, onError }: Razor
         };
 
         initializePayment();
-    }, [template, user, addPurchase, fetchPurchases, templates, onSuccess, onError, getToken]);
+
+        return () => {
+            console.log("Cleaning up Razorpay instance");
+        };
+    }, [template, user, addPurchase, templates, onSuccess, onError, getToken]);
 
     return null;
 }
