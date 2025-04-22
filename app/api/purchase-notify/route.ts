@@ -134,8 +134,10 @@ export async function POST(req: Request) {
           <p>Thank you for your purchase on <strong>NextLaunch</strong>!</p>
           <p>Here are your purchase details:</p>
           <ul>
-            <li><strong>Template Name:</strong> ${templateName}</li>
             <li><strong>Template ID:</strong> ${templateId}</li>
+            <li><strong>Template Name:</strong> ${templateName}</li>
+            <li><strong>Template Category:</strong> ${templateCategory}</li>
+            <li><strong>Template Price:</strong> ${templatePrice}</li>
             <li><strong>Payment ID:</strong> ${paymentId}</li>
           </ul>
           <p>We hope you enjoy using your new template. If you have any questions or need support, feel free to <a href="mailto:${process.env.GMAIL_USER}">contact us</a>.</p>
