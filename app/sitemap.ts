@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 import { siteConfig } from "@/config/siteConfig"
-import { Template, TemplateMeta } from "@/types/interfaces";
-import { createTemplateSlug, fetchedTemplates, } from "@/lib/utils";
+import { TemplateMeta } from "@/types/interfaces";
+import { createTemplateSlug, } from "@/lib/utils";
 import { templatesMeta } from "@/db/templates";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -15,6 +15,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/pricing`, lastModified: new Date(), priority: 0.8 },
     { url: `${baseUrl}/sign-in`, lastModified: new Date(), priority: 0.8 },
     { url: `${baseUrl}/sign-up`, lastModified: new Date(), priority: 0.8 },
+    { url: `${baseUrl}/cancellations-and-refunds`, lastModified: new Date(), priority: 0.8 },
+    { url: `${baseUrl}/privacy-policy`, lastModified: new Date(), priority: 0.8 },
+    { url: `${baseUrl}/terms-and-conditions`, lastModified: new Date(), priority: 0.8 },
     { url: `${baseUrl}/templates`, lastModified: new Date(), priority: 0.9 },
   ];
 

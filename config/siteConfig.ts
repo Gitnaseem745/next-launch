@@ -683,7 +683,7 @@ export const siteConfig: siteConfigType = {
             },
         ]
     },
-
+    
     footer: {
         footerLinks: {
             navigation: {
@@ -712,6 +712,8 @@ export const siteConfig: siteConfigType = {
                 { name: 'Support', href: '/contact' },
                 { name: 'FAQ', href: '/faqs', isNew: true },
                 { name: 'Refunds', href: '/cancellations-and-refunds' },
+                { name: 'Privacy Policy', href: '/privacy-policy' },
+                { name: 'Terms and Conditions', href: '/terms-and-conditions' },
                 // { name: 'Changelog (Coming Soon)', href: '#' },
               ],
             },

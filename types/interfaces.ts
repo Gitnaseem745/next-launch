@@ -366,6 +366,20 @@ export interface siteConfigType {
             icon: IconType;
         }[];
     };
+    
+    policy?: {
+        headline: string;
+        tagline: string;
+    };
+    
+    terms?: {
+        headline: string;
+        tagline: string;
+        faqs: {
+            question: string;
+            answer: string;
+          }[];
+    };
 
     footer: {
         footerLinks: Record<string, {

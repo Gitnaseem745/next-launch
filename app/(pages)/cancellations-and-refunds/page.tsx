@@ -1,5 +1,38 @@
 import { siteConfig } from "@/config/siteConfig";
+import { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+    title: "Cancellations and Refunds",
+    description: "Learn about NextLaunch's cancellation and refund policies for digital template purchases.",
+    keywords: ["NextLaunch refunds", "NextLaunch cancellations", "refund policy", "cancellation policy"],
+    alternates: {
+      canonical: "https://nextlaunch.solarisui.com/cancellations-and-refunds",
+    },
+    openGraph: {
+      title: "Cancellations and Refunds - NextLaunch",
+      description: "Understand NextLaunch's policies on cancellations and refunds for digital products.",
+      url: "https://nextlaunch.solarisui.com/cancellations-and-refunds",
+      siteName: siteConfig.title,
+      images: [
+        {
+          url: siteConfig.ogImage,
+          width: 1200,
+          height: 630,
+          alt: siteConfig.title,
+        },
+      ],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Cancellations and Refunds - NextLaunch",
+      description: "Understand NextLaunch's policies on cancellations and refunds for digital products.",
+      images: [siteConfig.ogImage],
+      creator: siteConfig.twitterHandle,
+    },
+  };
 
 export default function CancellationsAndRefunds() {
     const { refunds } = siteConfig;
