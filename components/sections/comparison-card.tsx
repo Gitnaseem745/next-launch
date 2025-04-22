@@ -24,7 +24,7 @@ export function ComparisonCard({ title, subtitle, features, isPositive }: Compar
   const bgColorClass = isPositive ? "bg-green-100" : "bg-red-100"
 
   return (
-    <motion.div variants={comparisonVariant} initial='hidden' whileInView='inView' viewport={{once: true, amount: 0.1}} custom={isPositive} className="relative space-y-6 rounded-xl bg-card-bg p-8 shadow-lg border-border-color border">
+    <motion.div variants={comparisonVariant} initial='hidden' whileInView='inView' viewport={{once: true, amount: 0}} custom={isPositive} className="relative space-y-6 rounded-xl bg-card-bg p-8 shadow-lg border-border-color border">
       <div className="space-y-2">
         <h3 className="text-2xl font-bold text-heading-color">{title}</h3>
         <p className="text-subtext-color">{subtitle}</p>

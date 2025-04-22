@@ -23,7 +23,7 @@ export default function TemplatesShowcase() {
                     </p>
                 </div>
                 
-                <motion.div variants={showcaseContainer} initial='hidden' whileInView='visible' viewport={{ once: true, amount: 0.4}} exit='exit' className="space-y-12 max-w-screen-xl mx-auto">
+                <motion.div variants={showcaseContainer} initial='hidden' whileInView='visible' viewport={{ once: true, amount: 0}} exit='exit' className="space-y-12 max-w-screen-xl mx-auto">
                     {templates.slice(0, 4).map((template, index) => (
                         <motion.div variants={showcaseChild} className="w-full" key={index} >
                         <ShowcaseTemplateCard {...{...template, videoSrc: template.thumbnailGif}} />

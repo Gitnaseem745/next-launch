@@ -74,7 +74,9 @@ export default function RootLayout({
             </head>
             <body>
                 <ThemeProvider>
-                    <ClerkProvider>
+                    <ClerkProvider
+                        publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}
+                    >
                         <StoreInitializer />
                         <div className='lg:px-20'>
                             <Navbar />
