@@ -357,6 +357,16 @@ export interface siteConfigType {
         };
     };
 
+    refunds: {
+        headline: string;
+        tagline: string;
+        faqs: {
+            question: string;
+            answer: string;
+            icon: IconType;
+        }[];
+    };
+
     footer: {
         footerLinks: Record<string, {
             title: string;

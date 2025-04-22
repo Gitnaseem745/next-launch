@@ -657,6 +657,33 @@ export const siteConfig: siteConfigType = {
         }
       },
 
+      refunds: {
+        headline: "Cancellations and Refunds",
+        tagline: "Below are answers to common questions about cancellations and refunds. If you have additional questions, feel free to",
+        faqs: [
+            {
+                icon: SmilePlus,
+                question: "Is there a free trial available?",
+                answer: "No, we don’t offer a free trial. However, you can explore live demos of all the templates before purchasing.",
+            },
+            {
+                icon: CreditCard,
+                question: "Is there a refund policy?",
+                answer: "Since these are digital products, we don’t offer refunds once the template is purchased. Please ensure you review the live demos before making a purchase.",
+            },
+            {
+                icon: CreditCard,
+                question: "What is the license type?",
+                answer: "You get a commercial-use license. However, reselling or redistributing the template itself is not allowed.",
+            },
+            {
+                icon: CreditCard,
+                question: "Are there any hidden fees?",
+                answer: "No, the price listed is the final price. There are no extra charges or hidden fees.",
+            },
+        ]
+    },
+
     footer: {
         footerLinks: {
             navigation: {
@@ -684,6 +711,7 @@ export const siteConfig: siteConfigType = {
               items: [
                 { name: 'Support', href: '/contact' },
                 { name: 'FAQ', href: '/faqs', isNew: true },
+                { name: 'Refunds', href: '/cancellations-and-refunds' },
                 // { name: 'Changelog (Coming Soon)', href: '#' },
               ],
             },
