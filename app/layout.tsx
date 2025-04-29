@@ -60,7 +60,8 @@ export const metadata: Metadata = {
     },
     manifest: `${siteConfig.siteUrl}/favicons/site.webmanifest`,
     verification: {
-        google: "AjNNh2XIyX4CHP2CbV2pz0zjNgzmvvx0wBAMHyfTdKM"
+        google: "AjNNh2XIyX4CHP2CbV2pz0zjNgzmvvx0wBAMHyfTdKM",
+        yandex: "00267dea79689e7b"
     }
 };
 
