@@ -59,6 +59,9 @@ export const metadata: Metadata = {
         canonical: siteConfig.siteUrl,
     },
     manifest: `${siteConfig.siteUrl}/favicons/site.webmanifest`,
+    verification: {
+        google: "AjNNh2XIyX4CHP2CbV2pz0zjNgzmvvx0wBAMHyfTdKM"
+    }
 };
 
 export default function RootLayout({
