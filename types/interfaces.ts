@@ -247,6 +247,7 @@ export interface siteConfigType {
                         type: 'positive' | 'negative' | 'limited';
                     }[];
                 }[];
+                paymentMethods: string[];
             };
             comparison: {
                 headline: string;

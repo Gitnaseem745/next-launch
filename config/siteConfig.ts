@@ -312,7 +312,16 @@ export const siteConfig: siteConfigType = {
                             { text: 'Expensive recurring fees', type: 'negative' },
                         ],
                     },
+                ],
+                paymentMethods: [
+                    "Credit/Debit Cards",
+                    "PayPal",
+                    "Bank Transfers",
+                    "UPI (Unified Payments Interface)",
+                    "Google Pay",
+                    "Apple Pay"
                 ]
+
             },
             comparison: {
                 headline: "Ready-to-Use Business Templates",

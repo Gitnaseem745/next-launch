@@ -1,4 +1,5 @@
 import PricingCard from "@/components/sections/pricing-card";
+import { PaymentMethods } from "@/components/sections/payment-methods";
 import { siteConfig } from "@/config/siteConfig";
 
 export function PricingSection() {
@@ -20,6 +21,9 @@ export function PricingSection() {
                         <PricingCard key={i} {...plan} />
                     ))}
                 </div>
+
+                {/* Supported Payment Methods */}
+                <PaymentMethods />
             </div>
         </div>
     );
