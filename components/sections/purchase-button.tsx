@@ -24,7 +24,64 @@ export default function PurchaseButton({
             setShowSignInWarning(true);
             return;
         }
+        
+        // For free templates, handle purchase directly
+        if (template.isFree) {
+            handleFreePurchase();
+            return;
+        }
+        
         setShowCheckout(true);
+    };
+
+    const handleFreePurchase = async () => {
+        if (!user?.id) return;
+
+        setIsLoading(true);
+        try {
+            const token = await getToken();
+            if (!token) throw new Error("Failed to retrieve token");
+
+            // Create a purchase record for free template
+            const response = await fetch('/api/purchases/store', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`,
+                },
+                body: JSON.stringify({
+                    templateId: template.id,
+                    paymentId: `free_${Date.now()}`, // Generate a unique payment ID for free templates
+                    orderId: `free_order_${Date.now()}`,
+                    template: template,
+                    user: {
+                        id: user.id,
+                        fullName: user.fullName,
+                        emailAddresses: user.emailAddresses,
+                    }
+                }),
+            });
+
+            if (!response.ok) {
+                throw new Error('Failed to create purchase record');
+            }
+
+            const result = await response.json();
+            
+            // Add the purchase to the store
+            const { addPurchase } = useTemplateStore.getState();
+            addPurchase(result.purchase);
+
+            // Fetch and redirect to download URL
+            const downloadURL = await fetchDownloadURL(user.id, template.id, token);
+            if (downloadURL) {
+                window.location.href = downloadURL;
+            }
+        } catch (error) {
+            console.error("Error with free purchase:", error);
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     const handleDownloadUrl = async () => {
@@ -58,8 +115,12 @@ export default function PurchaseButton({
                     variant="secondary"
                     className="w-full px-3 py-2 text-xs whitespace-nowrap overflow-hidden text-ellipsis"
                     onClick={handlePurchase}
+                    disabled={isLoading && template.isFree}
                 >
-                    Get Access for {template.price} {template.currency}
+                    {isLoading && template.isFree 
+                        ? "Getting Free Template..." 
+                        : `Get Access for ${template.isFree ? "Free" : template.price} ${template.isFree ? "" : template.currency}`
+                    }
                 </Button>
             ) : !hasDownloadURL ? (
                 <Button
