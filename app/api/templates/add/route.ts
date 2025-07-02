@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { Template } from "@/types/interfaces";
-import { doc, setDoc } from "firebase/firestore";
-import { db } from "@/db/firebase";
+import { adminDB } from "@/lib/firebase-admin";
 
 export async function POST(req: Request) {
     try {
@@ -41,8 +40,8 @@ export async function POST(req: Request) {
         };
 
         
-        const templateRef = doc(db, "templates", id);
-        await setDoc(templateRef, newTemplate);
+        // Add template to Firestore using Admin SDK
+        await adminDB.collection("templates").doc(id).set(newTemplate);
         
         return NextResponse.json({ message: "Template added successfully.", template: newTemplate }, { status: 200 });
 
