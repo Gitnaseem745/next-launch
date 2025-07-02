@@ -43,7 +43,7 @@ export default function TemplateCard({ template, className }: TemplateCardProps)
                         getIcon(tech, i)
                     ))}
                 </div>
-                <p className="text-base text-text-color font-semibold">{template.price} {template.currency}</p>
+                <p className="text-base text-text-color font-semibold">{template.isFree ? "Free" : template.price} {template.isFree ? "" : template.currency}</p>
             </div>
 
             {/* tags */}
