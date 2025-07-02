@@ -33,7 +33,7 @@ export default function SingleTemplateSection({ template }: { template: Template
                 </p>
 
                 <p>
-                    <strong>Price:</strong> {template.price} {template.currency}
+                    <strong>Price:</strong> {template.isFree ? "Free" : template.price} {template.isFree ? "" : template.currency}
                 </p>
 
                 <div className="flex items-center space-x-2">
