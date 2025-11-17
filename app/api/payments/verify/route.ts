@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import crypto from "crypto";
-import { adminDB } from "@/lib/firebase-admin"; // Use Admin SDK
+import { getAdminDB } from "@/lib/firebase-admin"; // Use Admin SDK
 
 export async function POST(req: Request) {
+  let adminDB: FirebaseFirestore.Firestore | null = null;
+
   try {
     // Verify user authentication
     const { userId } = await auth();
@@ -43,6 +45,8 @@ export async function POST(req: Request) {
       .digest("hex");
 
     console.log("generated_signature:", generated_signature);
+
+    adminDB = getAdminDB();
 
     if (generated_signature !== razorpay_signature) {
       // Log failed verification attempt
@@ -87,10 +91,12 @@ export async function POST(req: Request) {
     console.error("Payment verification error:", error);
 
     // Log error
-    await adminDB.collection("payment_errors").add({
-      error: error instanceof Error ? error.message : "Unknown error",
-      timestamp: new Date().toISOString(),
-    });
+    if (adminDB) {
+      await adminDB.collection("payment_errors").add({
+        error: error instanceof Error ? error.message : "Unknown error",
+        timestamp: new Date().toISOString(),
+      });
+    }
 
     return NextResponse.json(
       { 

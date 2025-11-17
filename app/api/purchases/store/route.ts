@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { adminDB } from "@/lib/firebase-admin"; // Use Admin SDK
+import { getAdminDB } from "@/lib/firebase-admin"; // Use Admin SDK
 import { verifyClerkToken } from "@/lib/auth";
 import { FieldValue } from "firebase-admin/firestore";
 
@@ -26,8 +26,10 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
-    // Firestore ref to user
-    const userRef = adminDB.collection("users").doc(userId);
+  const adminDB = getAdminDB();
+
+  // Firestore ref to user
+  const userRef = adminDB.collection("users").doc(userId);
 
     // Check if user doc already exists
     const userSnap = await userRef.get();

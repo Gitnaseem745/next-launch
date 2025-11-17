@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { adminDB } from "@/lib/firebase-admin"; // Use Admin SDK
+import { getAdminDB } from "@/lib/firebase-admin"; // Use Admin SDK
 import { verifyClerkToken } from "@/lib/auth";
 
 export async function GET(req: NextRequest) {
@@ -28,7 +28,8 @@ export async function GET(req: NextRequest) {
     console.log("🔍 Checking purchase for:", { userId, templateId });
 
     // Fetch purchase data using Admin SDK
-    const purchaseRef = adminDB.collection("users").doc(userId).collection("purchases").doc(templateId);
+  const adminDB = getAdminDB();
+  const purchaseRef = adminDB.collection("users").doc(userId).collection("purchases").doc(templateId);
     const purchaseSnap = await purchaseRef.get();
 
     if (!purchaseSnap.exists) {
@@ -49,8 +50,8 @@ export async function GET(req: NextRequest) {
 
     console.log("✅ Template found:", templateSnap.data());
 
-    const templateData = templateSnap.data();
-    const downloadURL = templateData.downloadURL || "";
+  const templateData = templateSnap.data();
+  const downloadURL = templateData?.downloadURL || "";
 
     // Update the purchase document with the download URL
     await purchaseRef.update({

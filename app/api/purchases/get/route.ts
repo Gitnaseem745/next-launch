@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { adminDB } from "@/lib/firebase-admin";
+import { getAdminDB } from "@/lib/firebase-admin";
 import { verifyClerkToken } from "@/lib/auth";
 import { Purchase } from "@/types/interfaces";
 
@@ -14,7 +14,8 @@ export async function GET(req: Request) {
   try {
     const { sub: userId } = await verifyClerkToken(token);
 
-    const purchasesSnapshot = await adminDB
+  const adminDB = getAdminDB();
+  const purchasesSnapshot = await adminDB
       .collection("users")
       .doc(userId)
       .collection("purchases")
